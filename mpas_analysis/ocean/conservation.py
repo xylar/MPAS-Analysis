@@ -158,10 +158,12 @@ class ConservationTask(AnalysisTask):
 
         self.startYear = self.config.getint('timeSeries', 'startYear')
         self.endYear = self.config.getint('timeSeries', 'endYear')
+        self.startDate = f'{self.startYear:04d}-01-01_00:00:00'
+        self.endDate = f'{self.endYear:04d}-12-31_23:59:59'
         self.inputFiles = sorted(self.historyStreams.readpath(
             'conservationCheckOutput',
-            startDate=f'{self.startYear:04d}-01-01_00:00:00',
-            endDate=f'{self.endYear:04d}-01-01_00:00:00',
+            startDate=self.startDate,
+            endDate=self.endDate,
             calendar=self.calendar))
 
         if len(self.inputFiles) == 0:
@@ -410,8 +412,8 @@ class ConservationTask(AnalysisTask):
                                calendar=self.calendar,
                                variableList=self.variableList[plot_type],
                                timeVariableNames='xtime',
-                               startDate=f'{self.startYear:04d}-01-01_00:00:00',
-                               endDate=f'{self.endYear:04d}-01-01_00:00:00')
+                               startDate=self.startDate,
+                               endDate=self.endDate)
 
         if self.controlConfig is not None:
             baseDirectory = build_config_full_path(
@@ -557,8 +559,8 @@ class ConservationTask(AnalysisTask):
             elif varname == 'landIceSshChange':
                 ts_files = sorted(self.historyStreams.readpath(
                     'timeSeriesStatsMonthlyOutput',
-                    startDate=f'{self.startYear:04d}-01-01_00:00:00',
-                    endDate=f'{self.endYear:04d}-01-01_00:00:00',
+                    startDate=self.startDate,
+                    endDate=self.endDate,
                     calendar=self.calendar))
                 # Note that here we assume that the area of the ocean is constant in time
                 # to save computational expense because most configurations do not allow
