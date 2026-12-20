@@ -593,7 +593,7 @@ class ConservationTask(AnalysisTask):
             salt_vars = ['initialSalt', 'finalSalt', 'absoluteSaltError',
                          'relativeSaltError', 'saltChange']
             mass_flux_vars = ['netMassFlux', 'landIceMassFlux']
-            salt_flux_vars = ['netSaltFlux, accumulatedSeaIceSalinityFlux']
+            salt_flux_vars = ['netSaltFlux', 'accumulatedSeaIceSalinityFlux']
             ssh_vars = ['landIceSshChange', 'sshChange']
             if (varname in mass_vars) or (varname in salt_vars):
                 # Convert from kg to Gt
